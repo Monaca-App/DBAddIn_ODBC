@@ -1,0 +1,12 @@
+﻿COMMAND, "DB_ODBC", "RESULT"
+; 汎用 ODBC DSN 経由 RDB 連携検証
+,PARAM, PROFILE, Text, "接続プロファイル", "Profile_ODBC"
+,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
+,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
+,SEQUENCE, 020, Db_Begin, "default", "ReadCommitted"
+,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "B5:E5", "B6:E6", "ON"
+,SEQUENCE, 040, Db_Commit, "default"
+,SEQUENCE, 050, Db_SelectToRange, "SELECT order_id, customer, amount FROM orders LIMIT 10", "A10"
+,SEQUENCE, 060, Db_SyncQueue, "$PROFILE$", "20"
+,SEQUENCE, 070, Db_Close, "default"
+,SEQUENCE, 080, Exit
