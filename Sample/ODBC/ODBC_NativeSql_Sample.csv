@@ -1,7 +1,13 @@
+; ==============================================================================
+; DB Macro Script: ODBC_NativeSql_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
 TITLE, "ODBC 拡張特化 ネイティブ SQL サンプル (INFORMATION_SCHEMA)"
 ; 汎用 ODBC 接続先のテーブル一覧照会を直接送信
 COMMAND, "ODBC_NATIVE_DIAG"
 ,PARAM, PROFILE_NAME, Text, "接続プロファイル名", "ODBC_Plant_MES_Prod"
+
 ,SEQUENCE, 010, Db_Open, "$PROFILE_NAME$"
 ,SEQUENCE, 020, Db_NativeSql, "odbc", "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES ORDER BY TABLE_NAME", "Query"
 ,SEQUENCE, 030, Db_Close
